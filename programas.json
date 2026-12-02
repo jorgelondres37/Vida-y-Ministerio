@@ -10982,7 +10982,13 @@
        "desc": "wcg cap. 19."
       }
      ],
-     "seg": {}
+     "seg": {
+      "p4.h": {
+       "e": "no",
+       "r": "Verónica de Alvarado",
+       "n": ""
+      }
+     }
     },
     {
      "special": "",
