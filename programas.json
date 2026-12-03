@@ -10961,7 +10961,7 @@
        "title": "Necesidades de la congregación",
        "min": 15,
        "detail": "",
-       "p": "Claudio Correa",
+       "p": "Luis López",
        "h": "",
        "l": "",
        "t": "20:20",
@@ -10974,7 +10974,7 @@
        "title": "Estudio bíblico de la congregación",
        "min": 30,
        "detail": "wcg cap. 19.",
-       "p": "Luis López",
+       "p": "Claudio Correa",
        "h": "",
        "l": "Enrique Núñez",
        "t": "20:35",
@@ -10984,8 +10984,8 @@
      ],
      "seg": {
       "p1.p": {
-       "e": "no",
-       "r": "Miguel Meneses",
+       "e": "ok",
+       "r": "",
        "n": ""
       },
       "p4.p": {
@@ -10997,6 +10997,41 @@
        "e": "no",
        "r": "Verónica de Alvarado",
        "n": ""
+      },
+      "presi": {
+       "e": "ok"
+      },
+      "oraA": {
+       "e": "ok"
+      },
+      "oraB": {
+       "e": "ok"
+      },
+      "p0.p": {
+       "e": "ok"
+      },
+      "p2.p": {
+       "e": "ok"
+      },
+      "p3.p": {
+       "e": "ok"
+      },
+      "p3.h": {
+       "e": "ok"
+      },
+      "p5.p": {
+       "e": "ok"
+      },
+      "p6.p": {
+       "e": "ok"
+      },
+      "p7.p": {
+       "e": "ok",
+       "r": "",
+       "n": ""
+      },
+      "p7.l": {
+       "e": "ok"
       }
      }
     },
