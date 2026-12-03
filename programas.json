@@ -10868,13 +10868,13 @@
      "presi": "Cristian Da Silva",
      "oraA": "Luis Cabezas",
      "oraB": "Ismael Orellana",
-     "aseo": "     4",
+     "aseo": "3",
      "x": {
-      "ent": "Guillermo Colina ",
-      "mic": "Agustin Pizarro  / Jhonny Silva ",
-      "aud": "Ricardo Ugalde",
-      "plat": "Enrique Nuñez",
-      "av": "Ronny Perez  /  Felipe Gonzalez"
+      "ent": "",
+      "mic": "",
+      "aud": "",
+      "plat": "",
+      "av": ""
      },
      "parts": [
       {
@@ -10961,7 +10961,7 @@
        "title": "Necesidades de la congregación",
        "min": 15,
        "detail": "",
-       "p": "Luis López",
+       "p": "Claudio Correa",
        "h": "",
        "l": "",
        "t": "20:20",
@@ -10974,7 +10974,7 @@
        "title": "Estudio bíblico de la congregación",
        "min": 30,
        "detail": "wcg cap. 19.",
-       "p": "Claudio Correa",
+       "p": "Luis López",
        "h": "",
        "l": "Enrique Núñez",
        "t": "20:35",
@@ -10983,14 +10983,9 @@
       }
      ],
      "seg": {
-      "p4.h": {
+      "p1.p": {
        "e": "no",
-       "r": "Verónica de Alvarado",
-       "n": ""
-      },
-      "p4.p": {
-       "e": "no",
-       "r": "Cristhel de Hernández",
+       "r": "Miguel Meneses",
        "n": ""
       }
      }
@@ -11006,13 +11001,13 @@
      "presi": "Juan Aguilera",
      "oraA": "Andrés Valenzuela",
      "oraB": "Felipe Godoy",
-     "aseo": "   5",
+     "aseo": "4",
      "x": {
-      "ent": "Luis Cabezas ",
-      "mic": "Ismael Orellana / Elias Mesa ",
-      "aud": "Carlos Alvarado",
-      "plat": "Felipe Escandell",
-      "av": "Agustin Pizarro / David Cruz"
+      "ent": "",
+      "mic": "",
+      "aud": "",
+      "plat": "",
+      "av": ""
      },
      "parts": [
       {
@@ -11133,13 +11128,13 @@
      "presi": "Mario Aliaga",
      "oraA": "Enrique Núñez",
      "oraB": "Felipe Escandell",
-     "aseo": "     1",
+     "aseo": "5",
      "x": {
-      "ent": "Jhonny Silva ",
-      "mic": "Gillermo Colina/Ricardo Ugalde",
-      "aud": "Manuel Hernandez",
-      "plat": "Andres Valenzuela",
-      "av": "Felipe Escandell/Cristian Da Silva"
+      "ent": "",
+      "mic": "",
+      "aud": "",
+      "plat": "",
+      "av": ""
      },
      "parts": [
       {
@@ -11260,13 +11255,13 @@
      "presi": "Hernán Coronado",
      "oraA": "David Ortega",
      "oraB": "Eduardo Benavides",
-     "aseo": "   2",
+     "aseo": "1",
      "x": {
-      "ent": "Enrique Nuñez",
-      "mic": "John Maturana/ Carlos Yañez",
-      "aud": "Juan Aguilera",
-      "plat": "David Cruz",
-      "av": "Ismael Orellana/Miguel Meneses"
+      "ent": "",
+      "mic": "",
+      "aud": "",
+      "plat": "",
+      "av": ""
      },
      "parts": [
       {
@@ -11387,13 +11382,13 @@
      "presi": "Luis Escandell",
      "oraA": "Carlos Alvarado",
      "oraB": "Ricardo Ugalde",
-     "aseo": "  3 ",
+     "aseo": "2",
      "x": {
-      "ent": "Andres Valenzuela ",
-      "mic": "Carlos Alvarado / Carlos Yañez",
-      "aud": "Mario Aliaga ",
-      "plat": "Luis Cabezas",
-      "av": "Felipe Godoy/Eduardo Benavides"
+      "ent": "",
+      "mic": "",
+      "aud": "",
+      "plat": "",
+      "av": ""
      },
      "parts": [
       {
