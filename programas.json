@@ -10868,13 +10868,13 @@
      "presi": "Cristian Da Silva",
      "oraA": "Luis Cabezas",
      "oraB": "Ismael Orellana",
-     "aseo": "3",
+     "aseo": "     4",
      "x": {
-      "ent": "",
-      "mic": "",
-      "aud": "",
-      "plat": "",
-      "av": ""
+      "ent": "Guillermo Colina ",
+      "mic": "Agustin Pizarro  / Jhonny Silva ",
+      "aud": "Ricardo Ugalde",
+      "plat": "Enrique Nuñez",
+      "av": "Ronny Perez  /  Felipe Gonzalez"
      },
      "parts": [
       {
@@ -10935,8 +10935,8 @@
        "title": "Hagamos discípulos",
        "min": 5,
        "detail": "Anima a un estudiante de la Biblia que está afrontando oposición de la familia (lmd lección 11 punto 5).",
-       "p": "Valezka de Cruz",
-       "h": "Patricia de Pizarro",
+       "p": "Cristhel de Hernández",
+       "h": "Verónica de Alvarado",
        "l": "",
        "t": "20:04",
        "ref": "(lmd lección 11 punto 5)",
@@ -10983,55 +10983,15 @@
       }
      ],
      "seg": {
-      "p1.p": {
-       "e": "ok",
-       "r": "",
+      "p4.h": {
+       "e": "no",
+       "r": "Verónica de Alvarado",
        "n": ""
       },
       "p4.p": {
        "e": "no",
        "r": "Cristhel de Hernández",
        "n": ""
-      },
-      "p4.h": {
-       "e": "no",
-       "r": "Verónica de Alvarado",
-       "n": ""
-      },
-      "presi": {
-       "e": "ok"
-      },
-      "oraA": {
-       "e": "ok"
-      },
-      "oraB": {
-       "e": "ok"
-      },
-      "p0.p": {
-       "e": "ok"
-      },
-      "p2.p": {
-       "e": "ok"
-      },
-      "p3.p": {
-       "e": "ok"
-      },
-      "p3.h": {
-       "e": "ok"
-      },
-      "p5.p": {
-       "e": "ok"
-      },
-      "p6.p": {
-       "e": "ok"
-      },
-      "p7.p": {
-       "e": "ok",
-       "r": "",
-       "n": ""
-      },
-      "p7.l": {
-       "e": "ok"
       }
      }
     },
@@ -11046,13 +11006,13 @@
      "presi": "Juan Aguilera",
      "oraA": "Andrés Valenzuela",
      "oraB": "Felipe Godoy",
-     "aseo": "4",
+     "aseo": "   5",
      "x": {
-      "ent": "",
-      "mic": "",
-      "aud": "",
-      "plat": "",
-      "av": ""
+      "ent": "Luis Cabezas ",
+      "mic": "Ismael Orellana / Elias Mesa ",
+      "aud": "Carlos Alvarado",
+      "plat": "Felipe Escandell",
+      "av": "Agustin Pizarro / David Cruz"
      },
      "parts": [
       {
@@ -11113,8 +11073,8 @@
        "title": "Empecemos conversaciones",
        "min": 4,
        "detail": "PREDICACIÓN PÚBLICA. La persona ha oído que los testigos de Jehová son una secta (lmd lección 4 punto 4).",
-       "p": "Alicia Rodríguez",
-       "h": "Fabiola de Da Silva",
+       "p": "Valezka de Cruz",
+       "h": "Andrea de Ramirez",
        "l": "",
        "t": "20:04",
        "ref": "(lmd lección 4 punto 4)",
@@ -11173,13 +11133,13 @@
      "presi": "Mario Aliaga",
      "oraA": "Enrique Núñez",
      "oraB": "Felipe Escandell",
-     "aseo": "5",
+     "aseo": "     1",
      "x": {
-      "ent": "",
-      "mic": "",
-      "aud": "",
-      "plat": "",
-      "av": ""
+      "ent": "Jhonny Silva ",
+      "mic": "Gillermo Colina/Ricardo Ugalde",
+      "aud": "Manuel Hernandez",
+      "plat": "Andres Valenzuela",
+      "av": "Felipe Escandell/Cristian Da Silva"
      },
      "parts": [
       {
@@ -11300,13 +11260,13 @@
      "presi": "Hernán Coronado",
      "oraA": "David Ortega",
      "oraB": "Eduardo Benavides",
-     "aseo": "1",
+     "aseo": "   2",
      "x": {
-      "ent": "",
-      "mic": "",
-      "aud": "",
-      "plat": "",
-      "av": ""
+      "ent": "Enrique Nuñez",
+      "mic": "John Maturana/ Carlos Yañez",
+      "aud": "Juan Aguilera",
+      "plat": "David Cruz",
+      "av": "Ismael Orellana/Miguel Meneses"
      },
      "parts": [
       {
@@ -11427,13 +11387,13 @@
      "presi": "Luis Escandell",
      "oraA": "Carlos Alvarado",
      "oraB": "Ricardo Ugalde",
-     "aseo": "2",
+     "aseo": "  3 ",
      "x": {
-      "ent": "",
-      "mic": "",
-      "aud": "",
-      "plat": "",
-      "av": ""
+      "ent": "Andres Valenzuela ",
+      "mic": "Carlos Alvarado / Carlos Yañez",
+      "aud": "Mario Aliaga ",
+      "plat": "Luis Cabezas",
+      "av": "Felipe Godoy/Eduardo Benavides"
      },
      "parts": [
       {
