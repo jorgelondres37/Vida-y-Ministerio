@@ -11109,8 +11109,8 @@
        "title": "Empecemos conversaciones",
        "min": 4,
        "detail": "PREDICACIÓN PÚBLICA. La persona ha oído que los testigos de Jehová son una secta (lmd lección 4 punto 4).",
-       "p": "Valezka de Cruz",
-       "h": "Andrea de Ramirez",
+       "p": "Alicia Rodríguez",
+       "h": "Fabiola de Da Silva",
        "l": "",
        "t": "20:04",
        "ref": "(lmd lección 4 punto 4)",
@@ -11156,7 +11156,18 @@
        "desc": "wcg cap. 20."
       }
      ],
-     "seg": {}
+     "seg": {
+      "p4.p": {
+       "e": "no",
+       "r": "Valezka de Cruz",
+       "n": ""
+      },
+      "p4.h": {
+       "e": "no",
+       "r": "Andrea de Ramirez",
+       "n": ""
+      }
+     }
     },
     {
      "special": "",
