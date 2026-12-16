@@ -11679,7 +11679,8 @@
        "ref": "",
        "desc": "gwt libro 26 párrs. 1-6 y recuadro 26-A."
       }
-     ]
+     ],
+     "seg": {}
     },
     {
      "special": "",
@@ -11805,7 +11806,8 @@
        "ref": "",
        "desc": "gwt libro 26 párrs. 7-11 y recuadros 26-B y 26-C."
       }
-     ]
+     ],
+     "seg": {}
     },
     {
      "special": "",
@@ -11931,7 +11933,8 @@
        "ref": "",
        "desc": "gwt libro 26 párrs. 12-24 y recuadro 26-D."
       }
-     ]
+     ],
+     "seg": {}
     },
     {
      "special": "",
@@ -12070,7 +12073,8 @@
        "ref": "",
        "desc": "gwt libro 26 recuadro “Sácale provecho al libro de Ezequiel”."
       }
-     ]
+     ],
+     "seg": {}
     }
    ]
   }
