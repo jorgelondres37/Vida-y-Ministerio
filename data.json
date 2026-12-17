@@ -29,7 +29,7 @@
   {"num":30,"nombre":"Veloz, Ana María de","tarea":"PTJ","grupo":"5","genero":"M","inactivo":false,"salud":true,"asign":[]},
   {"num":31,"nombre":"Veloz, Javiana","tarea":"PTJ","grupo":"5","genero":"M","inactivo":true,"salud":false,"asign":[]},
   {"num":32,"nombre":"Yáñez, Lucía de","tarea":"PTJ","grupo":"5","genero":"M","inactivo":false,"salud":true,"asign":[]},
-  {"num":33,"nombre":"Cerna, Rebeca","tarea":"PNB","grupo":"5","genero":"M","inactivo":false,"salud":false,"asign":["MM_1","MM_2","MM_3"]},
+  {"num":33,"nombre":"Cerna, Rebeca","tarea":"PTJ","grupo":"5","genero":"M","inactivo":false,"salud":false,"asign":["MM_1","MM_2","MM_3"]},
   {"num":35,"nombre":"Lauren Arias","tarea":"PNB","grupo":"5","genero":"M","inactivo":false,"salud":false,"asign":["MM_1","MM_2","MM_3"]},
   {"num":36,"nombre":"Molina, Rodrigo","tarea":"PTJ","grupo":"3","genero":"V","inactivo":false,"salud":true,"asign":["LECTURA_BIBLIA","DISCURSO_MM","LECTOR_ESTUDIO_BIBLICO"]},
   {"num":37,"nombre":"Avendaño, Josefina","tarea":"PNB","grupo":"4","genero":"M","inactivo":false,"salud":false,"asign":["MM_1","MM_2","MM_3"]},
