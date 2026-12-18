@@ -31,6 +31,31 @@ textarea{width:100%;min-height:150px;font-family:ui-monospace,monospace;font-siz
 .btn:hover{border-color:var(--ink)}.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .btn.small{padding:3px 9px;font-size:12px}.btn.danger{color:var(--bad)}
 .chk{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft)}
+.steps{margin-top:16px}
+.step{display:grid;grid-template-columns:32px 1fr;gap:14px;position:relative;padding-bottom:22px}
+.step[hidden]{display:none}.step:last-child{padding-bottom:0}
+.step:not(:last-child)::before{content:'';position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--line)}
+.step:has(+ .step[hidden])::before{display:none}.step:has(+ .step[hidden]){padding-bottom:0}
+.step-n{width:32px;height:32px;border-radius:50%;background:var(--brand);color:var(--on-brand);font:700 15px var(--serif);display:grid;place-items:center;position:relative;z-index:1}
+.step-b{min-width:0}.step-b h3{font:600 16px var(--serif);margin:5px 0 4px}
+.step-b>p{margin:0 0 10px;color:var(--soft);font-size:13px}.step-b p b{color:var(--ink)}
+.step-ol{margin:0 0 12px;padding-left:20px;font-size:13px;color:var(--soft)}.step-ol li{margin:3px 0}.step-ol b{color:var(--ink)}
+.ctl{background:var(--fill);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.ctl .row2:last-of-type{margin-bottom:6px}.ctl .hint{font-size:12px;margin:0}
+.step-tip{background:var(--gold-bg);color:var(--gold-ink);border-radius:9px;padding:8px 11px;font-size:12px;line-height:1.45;margin-top:10px}
+.step .row2{margin-bottom:8px}.step textarea#paste{background:var(--card)}
+.mini{font:600 11px Inter;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:14px 0 6px}
+/* Revisión (solo avisos) */
+.chk-box{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.chk-box[hidden]{display:none}
+.chk-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;justify-content:space-between;padding:8px 12px;background:var(--fill);border-bottom:1px solid var(--line);font:600 11px Inter;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.chk-head .chip{font-size:11px;letter-spacing:0;text-transform:none;padding:1px 9px;margin-left:4px}
+.chk-list{list-style:none;margin:0;padding:6px 12px;max-height:230px;overflow:auto}
+.chk-list li{display:flex;gap:8px;font-size:12.5px;line-height:1.45;padding:5px 0;border-bottom:1px dashed var(--line)}.chk-list li:last-child{border-bottom:0}
+.chk-list .ic{flex:none;width:16px;text-align:center;font-weight:700}
+.chk-list li.err{color:var(--bad)}.chk-list li.warn{color:var(--gold-ink)}.chk-list li.ok .ic{color:var(--brand)}.chk-list li.info{color:var(--soft)}
+.chk-note{margin:0;padding:6px 12px 8px;font-size:11px;color:var(--soft);border-top:1px solid var(--line)}
+@media(max-width:640px){.step{grid-template-columns:26px 1fr;gap:10px}.step-n{width:26px;height:26px;font-size:13px}.step:not(:last-child)::before{left:12px;top:30px}}
+.days-row{gap:6px 16px}.days-row .dlbl{font:600 10px Inter;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}.dsel{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft)}
 #msg{font-size:12.5px;color:var(--soft)}#msg.err{color:var(--bad)}#msg.ok{color:var(--brand)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:var(--fill);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12px}.chip.hi{border-color:var(--bad);color:var(--bad)}
 .load-ways{display:flex;flex-direction:column;gap:2px;margin:10px 0 4px}
@@ -298,18 +323,47 @@ body.ps [data-wk]{display:none}body.ps .sc small{font-size:8px}body.ps .card{bor
     <h1>Programa <em>Vida y Ministerio</em></h1>
     <p class="hint">Pega el programa del mes, la página asigna a los hermanos según sus asignaciones y su historial, y lo dejas listo para imprimir.</p>
 
-    <section class="card">
-      <h2>1 · Cargar el mes</h2>
-      <a class="btn small" href="https://www.jw.org/es/biblioteca/guia-actividades-reunion-testigos-jehova/" target="_blank" rel="noopener">📖 Guía de actividades PDF</a>
-      <p class="hint">Elige el mes y trae el programa por cualquiera de estas 2 vías.</p>
-      <div class="row2"><input type="month" id="month" aria-label="Mes"><label class="chk"><input type="checkbox" id="salud"> Incluir hermanos marcados «en salud»</label></div>
+    <section class="card" id="instr">
+      <h2>Instrucciones</h2>
+      <p class="hint">Sigue los pasos en orden: la página asigna a los hermanos sola, tú solo revisas al final.</p>
 
-      <div class="load-ways">
-        <div class="load-way">
-          <div class="load-way-head"><span class="ico">✨</span><div><b>Prompt</b><small>Descarga el PDF del mes desde el botón de arriba, pégaselo a Claude junto con este prompt y te devuelve el texto listo</small></div><button class="btn small primary" id="copyPromptBtn" type="button">Copiar</button></div>
-          <span id="copyMsg" role="status" class="lw-msg"></span>
-          <details class="prompt-details"><summary>Ver el prompt completo</summary>
-          <textarea id="claudePrompt">Actúa como transcriptor, sin resumir ni traducir nada. Voy a adjuntarte el PDF de la Guía de actividades para la reunión Vida y Ministerio Cristianos de un mes. Dame TODO el contenido de cada semana del mes, en texto plano, sin nombres de hermanos, sin tablas, sin encabezados ni pies de página, sin la frase "Nota al estudiante", con esta estructura EXACTA para cada semana (una semana tras otra, separadas por una línea en blanco):
+      <div class="steps">
+        <div class="step">
+          <span class="step-n">1</span>
+          <div class="step-b">
+            <h3>Descarga la Guía de actividades</h3>
+            <p>Abre la guía oficial y descarga el <b>PDF</b> del mes que vas a armar.</p>
+            <a class="btn primary small" href="https://www.jw.org/es/biblioteca/guia-actividades-reunion-testigos-jehova/" target="_blank" rel="noopener">📖 Abrir la Guía de actividades</a>
+            <div class="step-tip">💡 A veces las semanas del mes vienen repartidas en <b>dos PDF</b>. En ese caso <b>descarga los dos</b> y adjúntalos juntos en el paso 3.</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="step-n">2</span>
+          <div class="step-b">
+            <h3>Elige el mes y los días de reunión</h3>
+            <p>Con esto se calculan las fechas de <b>Seguimiento</b> y de las <b>Hojas de asignación</b>.</p>
+            <div class="ctl">
+              <div class="row2"><input type="month" id="month" aria-label="Mes"><label class="chk"><input type="checkbox" id="salud"> Incluir hermanos marcados «en salud»</label></div>
+              <div class="row2 days-row" role="group" aria-label="Días de reunión"><span class="dlbl">Días de reunión</span><label class="dsel">Entre semana <select id="dayMid"></select></label><label class="dsel">Fin de semana <select id="dayEnd"></select></label></div>
+              <p class="hint" id="daysHint">Se guardan con cada mes: los meses anteriores no cambian. Si las reuniones cambiaron de día, elígelos antes de seguir.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="step-n">3</span>
+          <div class="step-b">
+            <h3>Pídele a Claude que transcriba la guía</h3>
+            <ol class="step-ol">
+              <li>Toca <b>Copiar prompt</b>.</li>
+              <li>Abre una conversación nueva en <b>Claude</b>, adjunta el/los PDF del paso 1 y <b>pega el prompt</b>.</li>
+              <li>Debajo del prompt escribe el mes que necesitas: <b id="stepMonth">«Mes: …»</b></li>
+              <li>Envía y espera a que Claude escriba <b>todas</b> las semanas.</li>
+            </ol>
+            <div class="row2"><button class="btn small primary" id="copyPromptBtn" type="button">Copiar prompt</button><span id="copyMsg" role="status" class="lw-msg"></span></div>
+            <details class="prompt-details"><summary>Ver el prompt completo</summary>
+            <textarea id="claudePrompt">Actúa como transcriptor, sin resumir ni traducir nada. Voy a adjuntarte el PDF de la Guía de actividades para la reunión Vida y Ministerio Cristianos de un mes. Dame TODO el contenido de cada semana del mes, en texto plano, sin nombres de hermanos, sin tablas, sin encabezados ni pies de página, sin la frase "Nota al estudiante", con esta estructura EXACTA para cada semana (una semana tras otra, separadas por una línea en blanco):
 
 1) DIA DE MES A DIA DE MES | LIBRO CAPITULOS, CAPITULOS (ejemplo: 28 DE SEPTIEMBRE A 4 DE OCTUBRE | JEREMIAS 38, 39). Si la semana cae dentro de un solo mes usa DIA-DIA DE MES | LIBRO CAPITULOS.
 2) Canción NÚMERO y oración
@@ -325,31 +379,39 @@ body.ps [data-wk]{display:none}body.ps .sc small{font-size:8px}body.ps .card{bor
 12) Canción NÚMERO y oración
 
 No agregues explicaciones tuyas antes ni después: dame solo el texto listo para copiar y pegar.</textarea>
-          </details>
+            </details>
+          </div>
         </div>
 
-        <div class="load-sep"><span>o</span></div>
+        <div class="step">
+          <span class="step-n">4</span>
+          <div class="step-b">
+            <h3>Pega aquí lo que respondió Claude</h3>
+            <p>Copia la respuesta <b>completa y sin cambiarle nada</b> y pégala en el cuadro. Mientras pegas, la página revisa el texto y te avisa si algo no cuadra.</p>
+            <textarea id="paste" placeholder="Pega aquí el texto que te dio Claude…"></textarea>
+            <div class="chk-box" id="textCheck" hidden></div>
+            <div class="row2" style="margin-top:10px"><button class="btn primary" id="parseBtn" type="button">Leer y asignar</button><span id="msg" role="status"></span></div>
+            <div class="step-tip">💡 Si Claude se corta antes de terminar, escríbele «continúa» y pega todo junto. Sin Claude, también puedes copiar el texto de la guía a mano.</div>
+          </div>
+        </div>
 
-        <div class="load-way">
-          <div class="load-way-head"><span class="ico">✍️</span><div><b>A mano</b><small>Copia el texto de la guía y pégalo en el cuadro de abajo</small></div></div>
+        <div class="step" id="tools" hidden>
+          <span class="step-n">5</span>
+          <div class="step-b">
+            <h3>Revisa y guarda</h3>
+            <p>Las hojas aparecen abajo con los hermanos ya asignados. Cada nombre es un menú con los habilitados para esa parte; lo que edites se respeta al autocompletar.</p>
+            <div class="row2">
+              <button class="btn" id="fillBtn" type="button">Autocompletar vacíos</button>
+              <button class="btn" id="regenBtn" type="button">Regenerar todo</button>
+              <button class="btn primary" id="saveBtn" type="button">Guardar en historial</button>
+              <button class="btn" id="printBtn" type="button">Imprimir / PDF</button>
+            </div>
+            <div class="chk-box" id="progCheck" hidden></div>
+            <h4 class="mini">Reparto del mes</h4>
+            <div class="chips" id="summary"></div>
+          </div>
         </div>
       </div>
-
-      <textarea id="paste" placeholder="Pega aquí el texto de la guía de actividades…"></textarea>
-      <div class="row2" style="margin-top:10px"><button class="btn primary" id="parseBtn" type="button">Leer y asignar</button><span id="msg" role="status"></span></div>
-    </section>
-
-    <section class="card" id="tools" hidden>
-      <h2>2 · Revisar y guardar</h2>
-      <p class="hint">Cada nombre es un menú con los hermanos habilitados para esa parte. Puedes cambiar cualquiera; lo que edites se respeta al autocompletar.</p>
-      <div class="row2">
-        <button class="btn" id="fillBtn" type="button">Autocompletar vacíos</button>
-        <button class="btn" id="regenBtn" type="button">Regenerar todo</button>
-        <button class="btn primary" id="saveBtn" type="button">Guardar en historial</button>
-        <button class="btn" id="printBtn" type="button">Imprimir / PDF</button>
-      </div>
-      <h2 style="font-size:15px;margin-top:14px">Reparto del mes</h2>
-      <div class="chips" id="summary"></div>
     </section>
   </div>
 
@@ -468,6 +530,23 @@ const MMR=['MM_1','MM_2','MM_3'];
 const SHOWD=['MM','LECTURA','EST','QD','DMM'];
 const HP='programas.json',CK='hermanos.cfg',DK='programa.draft';
 let people=[],progs=[],cur=null;
+/* Días de reunión (0 = lunes … 6 = domingo). Se guardan en cada programa; los meses sin dato usan jueves y domingo. */
+const DAYN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'],DEFD={mid:3,end:6},DDK='programa.days';
+const mDays=p=>{const d=(p&&p.days)||{};return{mid:Number.isInteger(d.mid)?d.mid:DEFD.mid,end:Number.isInteger(d.end)?d.end:DEFD.end}};
+const loadDefDays=()=>{try{return mDays({days:JSON.parse(localStorage.getItem(DDK)||'null')})}catch{return{...DEFD}}};
+const saveDefDays=d=>{try{localStorage.setItem(DDK,JSON.stringify(d))}catch{}};
+const readDays=()=>({mid:+$('dayMid').value,end:+$('dayEnd').value});
+const MESN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function syncMonthName(){const v=$('month').value,e=$('stepMonth');if(!e)return;const [y,m]=v?v.split('-'):[];e.textContent=m?`«Mes: ${MESN[+m-1]} ${y}»`:'«Mes: (elígelo en el paso 2)»'}
+function syncDays(){syncMonthName();const d=cur&&cur.id===$('month').value?mDays(cur):loadDefDays();$('dayMid').value=d.mid;$('dayEnd').value=d.end}
+function wkMonday(w,id){
+  const m=String(w.range||'').match(/^(\d{1,2})(?:\s*[-–]\s*\d{1,2})?\s+DE\s+([A-ZÁÉÍÓÚÑ]+)/i),mo=m?MESES.indexOf(m[2].toUpperCase()):-1;
+  if(mo<0||!id)return null;
+  let y=+id.slice(0,4);const im=+id.slice(5,7)-1;if(mo>im+6)y--;else if(mo<im-6)y++;
+  return new Date(y,mo,+m[1]);
+}
+const progOf=id=>(cur&&cur.id===id?cur:progs.find(p=>p.id===id))||null;
+function dayDate(w,id,k){const b=wkMonday(w,id);return b?new Date(b.getFullYear(),b.getMonth(),b.getDate()+mDays(progOf(id))[k]):null}
 const disp=n=>n.includes(',')?n.split(',').slice(1).join(',').trim()+' '+n.split(',')[0].trim():n.trim();
 const nameSort=(a,b)=>String(a??'').localeCompare(String(b??''),'es',{sensitivity:'base',numeric:true});
 const sortByName=(arr,key)=>key?arr.slice().sort((a,b)=>nameSort(a[key],b[key])):arr.slice().sort(nameSort);
@@ -617,6 +696,7 @@ function specialSheet(w,wi,title){
 <div class="sp-banner"><div class="sp-kind">${esc(SPL[w.special])}</div><div class="sp-name">${ce('spName',w.spName||SPL[w.special])}</div><p class="sp-note no-print">Esta semana no hay reunión: nadie tiene asignaciones. Puedes editar el nombre tocándolo.</p></div></section>`;
 }
 function render(){
+  syncDays();
   $('tools').hidden=!cur;
   if(!cur){$('sheets').innerHTML='';wkRefresh();return}
   const [y,mo]=cur.id.split('-'),title=`${MESES[+mo-1]} ${y}`;
@@ -649,12 +729,14 @@ ${rows}
   wkRefresh();
 }
 function summary(){
+  paintChecks('progCheck',programChecks(),'Revisión del programa');
   if(!cur)return;const c={};
   cur.weeks.forEach(w=>slots(w).forEach(s=>{const n=s.o[s.f];if(n)c[n]=(c[n]||0)+1}));
   $('summary').innerHTML=Object.entries(c).sort((a,b)=>b[1]-a[1]||nameSort(a[0],b[0])).map(([n,k])=>`<span class="chip ${k>3?'hi':''}">${esc(n)} ×${k}</span>`).join('')||'<span class="hint">Sin asignaciones todavía.</span>';
 }
 
 function hist(){
+  paintChecks('progCheck',programChecks(),'Revisión del programa');
   $('hist').innerHTML=progs.slice().sort((a,b)=>a.id<b.id?1:-1).map(p=>{const [y,m]=p.id.split('-');return`<div class="hist"><b>${MESES[+m-1]} ${y}</b><button class="btn small" data-open="${p.id}">Abrir</button><button class="btn small danger" data-del="${p.id}">Eliminar</button></div>`}).join('')||'<p class="hint">Aún no hay meses guardados.</p>';
 }
 const draft=()=>{try{localStorage.setItem(DK,JSON.stringify(cur))}catch{}};
@@ -680,7 +762,7 @@ $('parseBtn').onclick=()=>{
   const weeks=parse($('paste').value);
   if(!weeks.length)return say('No pude detectar semanas. Revisa que el texto incluya los encabezados de fecha (ej. «2-8 DE NOVIEMBRE | JEREMÍAS 49, 50»).','err');
   if(progs.some(p=>p.id===id)&&!confirm('Ese mes ya está en el historial. ¿Reemplazarlo?'))return;
-  cur={id,weeks};autofill(true);draft();render();hist();
+  cur={id,weeks,days:readDays()};autofill(true);draft();render();hist();
   say(`${weeks.length} semanas leídas y asignadas. Revisa cada hoja.`,'ok');
   $('sheets').scrollIntoView({behavior:'smooth'});
 };
@@ -715,12 +797,9 @@ function lab(s,c){
   }
 }
 let segCtx=null;
-function dateLbl(w){
-  const m=w.range.match(/^(\d{1,2})(?:\s*[-–]\s*\d{1,2})?\s+DE\s+([A-ZÁÉÍÓÚÑ]+)/i),mo=m?MESES.indexOf(m[2].toUpperCase()):-1;
-  if(mo<0)return w.range;
-  let y=+cur.id.slice(0,4);const im=+cur.id.slice(5,7)-1;if(mo>im+6)y--;else if(mo<im-6)y++;
-  return new Date(y,mo,+m[1]+3).toLocaleDateString('es-CL',{weekday:'short',day:'numeric',month:'short'});
-}
+const dFmt={weekday:'short',day:'numeric',month:'short'};
+function dateLbl(w){const d=dayDate(w,cur.id,'mid');return d?d.toLocaleDateString('es-CL',dFmt):w.range}
+function endLbl(w){const d=dayDate(w,cur.id,'end');return d?d.toLocaleDateString('es-CL',dFmt):''}
 const secOf=o=>o===0?'':o<10?'Tesoro de la Biblia':o<39?'Seamos mejores maestros':'Nuestra vida cristiana';
 function renderSeg(){
   const ids=progs.map(p=>p.id);if(cur&&!ids.includes(cur.id))ids.push(cur.id);
@@ -743,7 +822,7 @@ function renderSeg(){
     const s=r.cells[wi];if(!s||!s.o[s.f])return'<td></td>';
     const st=w.seg[s.k]||{};if(st.e==='ok')ok++;else if(st.e==='no')no++;else if(st.e==='conf')cf++;else pe++;
     return`<td class="sc ${st.e||''}" data-w="${wi}" data-k="${s.k}" data-l="${esc(l)}" title="${esc(st.n||'')}">${esc(s.o[s.f])}${st.e==='no'&&st.r?`<small>↪ Reemplazó: ${esc(st.r)}</small>`:''}${st.n?`<small>📝 ${esc(st.n)}</small>`:''}</td>`}).join('')}</tr>`}).join('');
-  g.innerHTML=`<thead><tr><th>Asignación</th>${cur.weeks.map((w,i)=>`<th>${esc(dateLbl(w))}<br><small>${esc(w.range)}</small><br>${w.special?`<small>${esc(w.spName||SPL[w.special])}</small>`:`<button class="btn small" type="button" data-wk="${i}">✔ Semana cumplida</button>`}</th>`).join('')}</tr></thead><tbody>${body}</tbody>`;
+  g.innerHTML=`<thead><tr><th>Asignación</th>${cur.weeks.map((w,i)=>`<th>${esc(dateLbl(w))}<br><small>${esc(w.range)}</small><br>${w.special?'':`<small>Fin de sem.: ${esc(endLbl(w))}</small><br>`}${w.special?`<small>${esc(w.spName||SPL[w.special])}</small>`:`<button class="btn small" type="button" data-wk="${i}">✔ Semana cumplida</button>`}</th>`).join('')}</tr></thead><tbody>${body}</tbody>`;
   $('segStats').textContent=`${ok} cumplidas · ${no} no cumplidas · ${cf} confirmadas · ${pe} pendientes`;
   renderRepl();renderCompliance();renderPerson();renderHistAsig();
 }
@@ -814,12 +893,7 @@ function weekLabels(w){
   slots(w).forEach(s=>{if(s.o.kind==='MM'&&s.f==='p')c.mm++;if(s.o.kind==='VC')c.vc++;out[s.k]=lab(s,c)[0]});
   return out;
 }
-function weekDate(w,progId){
-  const m=(w.range||'').match(/^(\d{1,2})(?:\s*[-–]\s*\d{1,2})?\s+DE\s+([A-ZÁÉÍÓÚÑ]+)/i),mo=m?MESES.indexOf(m[2].toUpperCase()):-1;
-  if(mo<0)return w.range;
-  let y=+progId.slice(0,4);const im=+progId.slice(5,7)-1;if(mo>im+6)y--;else if(mo<im-6)y++;
-  return new Date(y,mo,+m[1]+3).toLocaleDateString('es-CL',{day:'numeric',month:'short'});
-}
+function weekDate(w,progId){const d=dayDate(w,progId,'mid');return d?d.toLocaleDateString('es-CL',{day:'numeric',month:'short'}):w.range}
 function monthlyCompliance(){
   return allPrograms().map(p=>{
     let ok=0,no=0;
@@ -1182,12 +1256,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
 });
 
 /* ---------- Hojas de asignación ---------- */
-function meetingDate(w){
-  const m=w.range.match(/^(\d{1,2})(?:\s*[-–]\s*\d{1,2})?\s+DE\s+([A-ZÁÉÍÓÚÑ]+)/i),mo=m?MESES.indexOf(m[2].toUpperCase()):-1;
-  if(mo<0||!cur)return null;
-  let y=+cur.id.slice(0,4);const im=+cur.id.slice(5,7)-1;if(mo>im+6)y--;else if(mo<im-6)y++;
-  return new Date(y,mo,+m[1]+3);
-}
+function meetingDate(w){return cur?dayDate(w,cur.id,'mid'):null}
 function fechaDDMM(w){const d=meetingDate(w);return d?String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear():''}
 function eligibleParts(w){if(w.special)return[];return w.parts.map((p,pi)=>({p,pi})).filter(({p})=>p.kind==='LECTURA'||p.sec==='M')}
 function slipSelect(w,wi,part,field){return sel(w,slots(w),wi,part,field)}
@@ -1408,7 +1477,7 @@ function wkDefault(){
   const t=new Date(),today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
   for(let i=0;i<cur.weeks.length;i++){
     const d=meetingDate(cur.weeks[i]);if(!d)continue;
-    const start=new Date(d.getFullYear(),d.getMonth(),d.getDate()-3),end=new Date(start.getFullYear(),start.getMonth(),start.getDate()+6);
+    const start=new Date(d.getFullYear(),d.getMonth(),d.getDate()-mDays(cur).mid),end=new Date(start.getFullYear(),start.getMonth(),start.getDate()+6);
     if(today>=start&&today<=end)return i;
   }
   return 0;
@@ -1449,6 +1518,100 @@ document.querySelectorAll('.wkbar').forEach(bar=>bar.addEventListener('click',e=
   else if(n&&!n.disabled)wkGo(t,wkSel[t].i+ +n.dataset.nav);
 }));
 
+/* ---------- Revisión (solo avisos, no modifica nada) ---------- */
+function checkInput(txt,id){
+  const out=[],add=(l,m)=>out.push({l,m}),t=txt.trim();
+  if(!t)return out;
+  if(!id)add('warn','Aún no elegiste el mes (paso 2): sin él no puedo leer ni asignar.');
+  if(t.length<300)add('warn','El texto es muy corto para un mes completo. ¿Lo pegaste entero?');
+  if(/\*\*|^\s*#{1,6}\s|^\s*[-*•]\s/m.test(t))add('warn','El texto trae formato de Claude (negritas **, títulos # o viñetas). Pídele «solo texto plano, sin formato» y vuelve a copiar.');
+  if(/^\s*\|.*\|\s*$/m.test(t)||/\|\s*:?-{3,}/.test(t))add('warn','Parece que Claude respondió con una tabla. Pídele texto plano, sin tablas.');
+  if(/nota al estudiante/i.test(t))add('warn','El texto incluye «Nota al estudiante», que debía quedar fuera. Puede mezclarse con las partes.');
+  if(/^\s*(claro|aqu[ií] (tienes|est[aá])|espero que|¿quieres|si quieres|si necesitas|listo[,:.!])/im.test(t))add('warn','Detecté frases de Claude fuera del programa (ej. «Aquí tienes…»). Si están al final, pueden mezclarse con la última semana.');
+  let weeks=[];try{weeks=parse(t)}catch{}
+  if(!weeks.length){add('err','No detecté ninguna semana. Cada una debe empezar con su fecha, por ejemplo «2-8 DE NOVIEMBRE | JEREMÍAS 49, 50». Revisa que pegaste el texto completo y sin cambios.');return out}
+  const n=weeks.length;
+  add('ok',`${n} semana${n>1?'s':''} detectada${n>1?'s':''}: ${weeks.map(wkLabel).join(' · ')}.`);
+  if(n<4||n>5)add('warn',`Detecté ${n} semana${n>1?'s':''} y un mes suele traer 4 o 5. Revisa que no falte ninguna o que no sobre texto de otro mes.`);
+  if(id){
+    const [Y,M]=id.split('-').map(Number),first=new Date(Y,M-1,1),last=new Date(Y,M,0),lo=new Date(Y,M-1,-5);
+    const mons=weeks.map(w=>wkMonday(w,id)),mn=MESN[M-1]+' '+Y;
+    const out1=weeks.filter((w,i)=>mons[i]&&(mons[i]<lo||mons[i]>last)).map(wkLabel);
+    if(out1.length)add('warn',`${out1.length>1?'Estas semanas no parecen':'Esta semana no parece'} ser de ${mn}: ${out1.join(', ')}. ¿Elegiste bien el mes en el paso 2 o pegaste el texto de otro mes?`);
+    const notMon=weeks.filter((w,i)=>mons[i]&&mons[i].getDay()!==1).map(wkLabel);
+    if(notMon.length)add('warn',`La primera fecha no cae en lunes en ${Y} (${notMon.join(', ')}). Revisa el mes y el año elegidos.`);
+    for(let i=1;i<n;i++){
+      if(!mons[i]||!mons[i-1])continue;
+      const d=Math.round((mons[i]-mons[i-1])/864e5);
+      if(d===0)add('warn',`La semana ${wkLabel(weeks[i])} aparece repetida.`);
+      else if(d<0)add('warn',`Las semanas ${wkLabel(weeks[i-1])} y ${wkLabel(weeks[i])} están desordenadas.`);
+      else if(d>7)add('warn',`${d>14?'Parecen faltar '+(d/7-1)+' semanas':'Parece faltar una semana'} entre ${wkLabel(weeks[i-1])} y ${wkLabel(weeks[i])}.`);
+    }
+    if(progs.some(p=>p.id===id))add('info',`${mn[0].toUpperCase()+mn.slice(1)} ya está en el historial: al leer el texto se te pedirá confirmar el reemplazo.`);
+  }
+  weeks.forEach(w=>{
+    const L=wkLabel(w);
+    if(w.special){add('info',`Semana ${L}: detecté «${w.spName||SPL[w.special]}». No habrá reunión ni asignaciones.`);return}
+    const k=x=>w.parts.filter(p=>p.kind===x).length,miss=[],dup=[];
+    [['TESORO','Discurso de Tesoros'],['PERLAS','Perlas escondidas'],['LECTURA','Lectura de la Biblia'],['EST','Estudio bíblico de la congregación']].forEach(([x,l])=>{if(!k(x))miss.push(l);else if(k(x)>1)dup.push(l)});
+    if(!w.parts.some(p=>p.sec==='M'))miss.push('partes de Seamos mejores maestros');
+    if(!k('VC')&&!k('NEC'))miss.push('discurso de Nuestra vida cristiana');
+    if(!w.sOpen)miss.push('canción de apertura');if(!w.sMid)miss.push('canción del medio');if(!w.sClose)miss.push('canción final');
+    if(!w.bible)miss.push('la lectura semanal (ej. JEREMÍAS 49, 50)');
+    if(miss.length)add('warn',`Semana ${L}: no encontré ${miss.join(', ')}.`);
+    if(dup.length)add('warn',`Semana ${L}: parece haber partes repetidas (${dup.join(', ')}).`);
+  });
+  return out;
+}
+function programChecks(){
+  if(!cur||!cur.weeks)return[];
+  const out=[],add=(l,m)=>out.push({l,m});
+  cur.weeks.forEach(w=>{
+    if(w.special)return;
+    const L=wkLabel(w),sl=slots(w),lb=weekLabels(w),empty=sl.filter(s=>!s.o[s.f]).map(s=>lb[s.k]||'Asignación');
+    if(empty.length)add('warn',`Semana ${L}: ${empty.length} sin asignar (${[...new Set(empty)].slice(0,4).join(', ')}${new Set(empty).size>4?'…':''}). Elige a mano o revisa que haya hermanos habilitados.`);
+    const c={};sl.forEach(s=>{const v=s.o[s.f];if(v)c[v]=(c[v]||0)+1});
+    const rep=Object.keys(c).filter(n=>c[n]>1);
+    if(rep.length)add('warn',`Semana ${L}: ${rep.join(', ')} ${rep.length>1?'aparecen':'aparece'} más de una vez.`);
+    const bad=[...new Set(sl.filter(s=>{const v=s.o[s.f];return v&&!pool(s).some(p=>p.n===v)}).map(s=>s.o[s.f]))];
+    if(bad.length)add('warn',`Semana ${L}: ${bad.join(', ')} ya no ${bad.length>1?'están habilitados':'está habilitado'} para esa parte (marcado en rojo).`);
+  });
+  const tot={};cur.weeks.forEach(w=>slots(w).forEach(s=>{const n=s.o[s.f];if(n)tot[n]=(tot[n]||0)+1}));
+  const hi=Object.keys(tot).filter(n=>tot[n]>3);
+  if(hi.length)add('warn',`Con más de 3 partes este mes: ${hi.map(n=>`${n} (${tot[n]})`).join(', ')}.`);
+  if(!out.length)add('ok','Todo asignado, sin repetidos ni hermanos fuera de habilitación.');
+  const saved=progs.find(p=>p.id===cur.id);
+  if(!saved)add('info','Aún no está guardado en el historial.');
+  else if(JSON.stringify(saved)!==JSON.stringify(cur))add('info','Hay cambios sin guardar.');
+  else add('ok','Guardado en el historial.');
+  return out;
+}
+function paintChecks(id,items,title){
+  const box=$(id);if(!box)return;
+  if(!items.length){box.hidden=true;box.innerHTML='';return}
+  const c={err:0,warn:0},rank={err:0,warn:1,info:2,ok:3};
+  items.forEach(i=>{if(c[i.l]!==undefined)c[i.l]++});
+  const list=items.slice().sort((a,b)=>rank[a.l]-rank[b.l]);
+  box.hidden=false;
+  box.innerHTML=`<div class="chk-head"><span>${title}</span><span>${c.err?`<span class="chip no">✕ ${c.err} error${c.err>1?'es':''}</span>`:''}${c.warn?`<span class="chip conf">⚠ ${c.warn} aviso${c.warn>1?'s':''}</span>`:''}${!c.err&&!c.warn?'<span class="chip ok">✓ Sin problemas</span>':''}</span></div><ul class="chk-list">${list.map(i=>`<li class="${i.l}"><span class="ic">${{err:'✕',warn:'⚠',ok:'✓',info:'ℹ'}[i.l]}</span><span>${esc(i.m)}</span></li>`).join('')}</ul><p class="chk-note">Solo son avisos: la página no cambia nada de lo que pegaste ni de lo que asignó.</p>`;
+}
+let ckT=null;
+const checkText=()=>paintChecks('textCheck',checkInput($('paste').value,$('month').value),'Revisión del texto');
+$('paste').addEventListener('input',()=>{clearTimeout(ckT);ckT=setTimeout(checkText,350)});
+$('month').addEventListener('change',checkText);
+
+/* ---------- Días de reunión ---------- */
+['dayMid','dayEnd'].forEach(id=>{$(id).innerHTML=DAYN.map((n,i)=>`<option value="${i}">${n}</option>`).join('')});
+$('month').addEventListener('change',syncDays);
+['dayMid','dayEnd'].forEach(id=>$(id).addEventListener('change',()=>{
+  const d=readDays();saveDefDays(d);
+  if(!cur||cur.id!==$('month').value)return;
+  cur.days=d;draft();render();
+  if(document.body.dataset.tab==='seg')renderSeg();
+  if(document.body.dataset.tab==='hojas')renderHojas();
+  say('Días de reunión actualizados. Guarda el mes para conservarlos.','ok');
+}));
+
 /* ---------- Inicio ---------- */
 (async()=>{
   const d=await loadJson('data.json',{rows:[]});
@@ -1458,6 +1621,7 @@ document.querySelectorAll('.wkbar').forEach(bar=>bar.addEventListener('click',e=
   if(!people.length)say('No se pudo cargar data.json.','err');
   try{const s=JSON.parse(localStorage.getItem(DK)||'null');if(s?.weeks?.length){cur=s;$('month').value=s.id;render()}}catch{}
   if(!cur){const n=new Date(new Date().getFullYear(),new Date().getMonth()+1,1);$('month').value=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`}
+  syncDays();
 })();
 </script>
 </body>
