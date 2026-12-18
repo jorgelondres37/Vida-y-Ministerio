@@ -55,7 +55,7 @@
   {"num":57,"nombre":"Ortega, Elisabete de","tarea":"PTJ","grupo":"1","genero":"M","inactivo":false,"salud":false,"asign":["MM_1","MM_2","MM_3"]},
   {"num":58,"nombre":"Aliaga, Thiare","tarea":"PTJ","grupo":"2","genero":"M","inactivo":false,"salud":false,"asign":["MM_1","MM_2","MM_3"]},
   {"num":59,"nombre":"Alvarado, Verónica de","tarea":"PTJ","grupo":"5","genero":"M","inactivo":false,"salud":false,"asign":["MM_1","MM_2","MM_3"]},
-  {"num":60,"nombre":"Correa, Claudio","tarea":"AN/PE","grupo":"5","genero":"V","inactivo":false,"salud":false,"asign":["PRESIDENCIA","ORACION","DISCURSO_TESORO_BIBLIA","PERLAS_ESCONDIDAS","LECTURA_BIBLIA","DISCURSO_VIDA_CRISTIANA","NECESIDADES_CONGREGACION","ESTUDIO_BIBLICO","LECTOR_ESTUDIO_BIBLICO"]},
+  {"num":60,"nombre":"Correa, Claudio","tarea":"AN/PE","grupo":"5","genero":"V","inactivo":false,"salud":false,"asign":["PRESIDENCIA","ORACION","DISCURSO_TESORO_BIBLIA","PERLAS_ESCONDIDAS","LECTURA_BIBLIA","MM_1","DISCURSO_VIDA_CRISTIANA","NECESIDADES_CONGREGACION","ESTUDIO_BIBLICO","LECTOR_ESTUDIO_BIBLICO"]},
   {"num":61,"nombre":"Meneses, Miguel","tarea":"SM","grupo":"4","genero":"V","inactivo":false,"salud":false,"asign":["ORACION","PERLAS_ESCONDIDAS","LECTURA_BIBLIA","DISCURSO_MM","LECTOR_ESTUDIO_BIBLICO"]},
   {"num":62,"nombre":"Alvarado, Leonor","tarea":"PTJ","grupo":"5","genero":"M","inactivo":false,"salud":false,"asign":["MM_1","MM_2","MM_3"]},
   {"num":63,"nombre":"Silva, Johnny","tarea":"SM","grupo":"3","genero":"V","inactivo":false,"salud":false,"asign":["ORACION","PERLAS_ESCONDIDAS","LECTURA_BIBLIA","DISCURSO_MM","LECTOR_ESTUDIO_BIBLICO"]},
